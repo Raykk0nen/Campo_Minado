@@ -12,17 +12,19 @@ public class Jogo {
         return estado;
     }
 
-    public void jogar(int linha, int coluna, Acao acao) {
-        if (estado != EstadoPartida.EM_ANDAMENTO) {
-            return;
-        }
+    public ResultadoJogada jogar(int linha, int coluna, Acao acao) {
 
-        if  (!tabuleiro.executarAcao(linha, coluna, acao)) {
+        if (estado == EstadoPartida.EM_ANDAMENTO) {
+            return ResultadoJogada.PATIDA_ENCERRADA;
+        }
+        ResultadoJogada resultado = tabuleiro.executarAcao(linha, coluna, acao);
+
+        if (resultado == ResultadoJogada.BOMBA_REVELADA) {
             estado = EstadoPartida.DERROTA;
-        }
-
-        if (tabuleiro.verificarVitoria()) {
+        } else if (resultado == ResultadoJogada.SEM_EXPLOSAO && tabuleiro.verificarVitoria()) {
             estado = EstadoPartida.VITORIA;
         }
+
+        return resultado;
     }
 }

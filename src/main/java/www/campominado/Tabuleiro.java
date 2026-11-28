@@ -176,66 +176,37 @@ public class Tabuleiro {
         }
     }
 
-    //Executa a ação escolhida pelo jogador.
-    public boolean executarAcao(int li, int co, Acao acao){
-
-        //Primeiro verifica se a posição escolhida existe.
-        if (li < 0 || li >=linhas || co < 0 || co >= colunas){
-            System.out.println("Posição inválida! Escolha dentro dos limites.");
-            return true;
+    public ResultadoJogada executarAcao(int linha, int coluna, Acao acao){
+        if (linha < 0 || linha >= linhas || coluna < 0 || coluna >= colunas) {
+            return ResultadoJogada.POSICAO_INVALIDA;
         }
 
-        //Pega a Celula correspondente à posição escolhida.
-        Celula celula = matriz[li][co];
+        Celula celula = matriz[linha][coluna];
 
-        //Este if fará com que o jogador marque ou desmarque uma célula.
-        if (acao == Acao.MARCAR || acao == Acao.DESMARCAR){
+        if (acao == Acao.MARCAR || acao == Acao.MARCAR) {
             celula.definirMarcacao(acao == Acao.MARCAR);
-            return true;
+            return ResultadoJogada.SEM_EXPLOSAO;
         }
 
-        //Verifica se a ação escolhida foi CAVAR.
-        if (acao == Acao.CAVAR){
-
-            /*
-             * Não permitimos cavar uma célula marcada
-             * ou que já foi revelada.
-             */
-            if (celula.isMarcada() || celula.isRevelada()){
-                return true;
+        if (acao == Acao.MARCAR) {
+            if (celula.isTemBomba() || celula.isRevelada()) {
+                return ResultadoJogada.SEM_EXPLOSAO;
             }
 
-            /*
-             * Se as bombas ainda não foram geradas,
-             * significa que este é o primeiro clique.
-             */
-            if (!bombasGeradas){
-
-                /*
-                 * Gera as bombas e envia a posição do primeiro clique
-                 * para garantir que essa posição não receba uma bomba.
-                 */
-                gerarBombas(li, co);
+            if (!bombasGeradas) {
+                gerarBombas(linha, coluna);
             }
-            //Agora verificamos se a célula escolhida contém uma bomba.
-            if (celula.isTemBomba()){
 
-                //Revela a bomba que o jogador clicou.
+            if (celula.isTemBomba()) {
                 celula.revelar();
-
-                //Revela todas as outras bombas do tabuleiro.
                 revelarTodasAsBombas();
-                return false;
+                return ResultadoJogada.BOMBA_REVELADA;
             }
 
-            /*
-             * Se a célula não possui bomba,
-             * iniciamos a revelação em cadeia.
-             */
-            revelarEmCadeia(li, co);
+            revelarEmCadeia(linha, coluna);
         }
 
-        return true;
+        return ResultadoJogada.SEM_EXPLOSAO;
     }
 
     //Revela uma célula e, quando ela possui 0 bombas vizinhas.
