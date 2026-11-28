@@ -23,9 +23,6 @@ public class Tabuleiro {
     //Trava se segurança do jogo.
     private boolean bombasGeradas;
 
-    //
-    private static final int larguraConsole = 120;
-
     //Construtor
     public Tabuleiro(Dificuldade dificuldade){
 
@@ -341,82 +338,8 @@ public class Tabuleiro {
         return true;
     }
 
-    //Exibe o tabuleiro no terminal.
-    public void exeibir(){
-
-        //Define o espaço necessário para exibir os números das linhas.
-        int larguraIndece = Math.max(
-                4, String.valueOf(linhas -1).length() + 2
-        );
-
-        //Cada célula terá uma largura fixa para manter o alinhamento.
-        int larguraCelula = Math.max(
-                4, String.valueOf(colunas -1).length() + 2
-        );
-
-        //Calcula a largura total ocupada pelo tabuleiro.
-        int larguraTabuleiro = larguraIndece + (larguraCelula * colunas);
-
-        //Calcula o espaço à esquerda para centralizar o tabuleiro.
-        int quantidadeEspacos = Math.max(
-                0, (larguraConsole - larguraTabuleiro) / 2
-        );
-
-        String margem = " ".repeat(quantidadeEspacos);
-
-        //Imprime o espaço reservado para os números das linhas.
-        System.out.print(margem + " ".repeat(larguraIndece));
-
-        //Imprime os números das colunas, centralizados em cada célula.
-        for (int co = 0; co < colunas; co++) {
-
-            String numero = String.valueOf(co);
-
-            int espacosAntes = (larguraCelula - numero.length()) / 2;
-
-            int espacosDepois = larguraCelula - numero.length() - espacosAntes;
-
-            System.out.print(
-                    " ".repeat(espacosAntes)
-                    + numero
-                    + " ".repeat(espacosDepois)
-            );
-        }
-
-        //Finaliza a linha dos números das colunas.
-        System.out.println();
-
-        //Percorre todas as linhas do tabuleiro.
-        for (int li = 0; li < linhas; li++) {
-
-
-            //Imprime o número da linha antes das células.
-            System.out.print(margem + String.format(
-                    "%" + (larguraIndece - 2) + "d  ", li
-            ));
-
-            //Percorre todas as colunas da linha atual.
-            for (int co = 0; co < colunas; co++) {
-
-                //Obtém o símbolo atual da célula.
-                String simbolo =
-                        "[" + matriz[li][co].getSimbolos() + "]";
-
-                //Calcula o espaço necessário para centralizar o símbolo.
-                int espacosRestantes = larguraCelula - simbolo.length();
-
-                int espacosAntes = espacosRestantes / 2;
-                int espacosDepois = espacosRestantes - espacosAntes;
-
-                //Exibe a célula com largura e alinhamento fixos.
-                System.out.print(
-                        " ".repeat(espacosAntes)
-                                + simbolo
-                                + " ".repeat(espacosDepois)
-                );
-            }
-            System.out.println();
-        }
+    public String getSimboloVisivel(int linha, int coluna){
+        return matriz[linha][coluna].getSimbolos();
     }
 
     public int getLinhas(){
