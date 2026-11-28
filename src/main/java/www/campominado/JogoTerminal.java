@@ -1,5 +1,7 @@
 package www.campominado;
 
+import java.sql.SQLOutput;
+
 public class JogoTerminal {
     private static final int LARGURA_CONSOLE = 120;
 
@@ -23,7 +25,11 @@ public class JogoTerminal {
             int linha = entrada.lerLinha();
             int coluna = entrada.lerColuna();
 
-            jogo.jogar(linha, coluna, acao);
+            ResultadoJogada resultado = jogo.jogar(linha, coluna, acao);
+
+            if  (resultado == ResultadoJogada.POSICAO_INVALIDA) {
+                System.out.println("Posição inválida! Escolha dentro dos limites.");
+            }
         }
 
         exibirTabuleiro(tabuleiro);
