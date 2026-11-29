@@ -192,13 +192,13 @@ public class Tabuleiro {
 
         Celula celula = matriz[linha][coluna];
 
-        if (acao == Acao.MARCAR || acao == Acao.MARCAR) {
+        if (acao == Acao.MARCAR || acao == Acao.DESMARCAR) {
             celula.definirMarcacao(acao == Acao.MARCAR);
             return ResultadoJogada.SEM_EXPLOSAO;
         }
 
         if (acao == Acao.MARCAR) {
-            if (celula.isTemBomba() || celula.isRevelada()) {
+            if (celula.isMarcada() || celula.isRevelada()) {
                 return ResultadoJogada.SEM_EXPLOSAO;
             }
 
