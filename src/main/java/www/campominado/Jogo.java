@@ -14,7 +14,7 @@ public class Jogo {
 
     public ResultadoJogada jogar(int linha, int coluna, Acao acao) {
 
-        if (estado == EstadoPartida.EM_ANDAMENTO) {
+        if (estado != EstadoPartida.EM_ANDAMENTO) {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
         ResultadoJogada resultado = tabuleiro.executarAcao(linha, coluna, acao);
