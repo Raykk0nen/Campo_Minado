@@ -62,11 +62,20 @@ public class Tabuleiro {
         }
     }
 
-    //Gera e distribui as bombas aleatoriamente pelo tabuleiro.
-    private void gerarBombas(int linhaInicial, int colunaInicial){
+    public static Tabuleiro criarComCompartilhado(
+            Dificuldade dificuldade, long semente, int linhaSegura,  int colunaSegura){
+        Tabuleiro tabuleiro = new Tabuleiro(dificuldade);
 
-        //Cria o gerador de números aleatórios do Java.
-        Random random = new Random();
+        if (linhaSegura < 0  || linhaSegura >= tabuleiro.linhas
+            || colunaSegura < 0  || colunaSegura >= tabuleiro.colunas){
+            throw new IllegalArgumentException("A posição segura precisa estar dentro do tabuleiro.");
+        }
+
+        tabuleiro.gerarBombas(linhaSegura, colunaSegura, new Random(semente));
+        return tabuleiro;
+    }
+
+    private void gerarBombas(int linhaInicial, int colunaInicial, Random random){
 
         //Contador que começa em zero e registra quantas bombas já foram colocadas.
         int bombasColocadas = 0;
@@ -194,7 +203,7 @@ public class Tabuleiro {
             }
 
             if (!bombasGeradas) {
-                gerarBombas(linha, coluna);
+                gerarBombas(linha, coluna, new Random());
             }
 
             if (celula.isTemBomba()) {

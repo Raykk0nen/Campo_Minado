@@ -4,5 +4,5 @@ public enum ResultadoJogada {
     POSICAO_INVALIDA,
     SEM_EXPLOSAO,
     BOMBA_REVELADA,
-    PATIDA_ENCERRADA
+    PARTIDA_ENCERRADA
 }
