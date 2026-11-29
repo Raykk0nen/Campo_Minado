@@ -1,6 +1,7 @@
 package www.campominado;
 
 import java.util.EnumSet;
+import java.time.Duration;
 
 public class JogoCompetitivo {
     public enum Participante {
@@ -13,7 +14,8 @@ public class JogoCompetitivo {
     private final Jogo primeiro;
     private final Jogo segundo;
     private final EnumSet<Participante> aberturas = EnumSet.noneOf(Participante.class);
-    private Participante vencedor;
+    private final long inicioNanos;
+    private ResultadoPartida resultadoPartida;
 
     public JogoCompetitivo(Dificuldade dificuldade, long semente) {
         if (!dificuldade.isPermitirCompetitivo()) {
@@ -24,10 +26,12 @@ public class JogoCompetitivo {
                 dificuldade, semente, LINHA_INICIAL, COLUNA_INICIAL));
         segundo = new Jogo(Tabuleiro.criarComCompartilhado(
                 dificuldade, semente, LINHA_INICIAL, COLUNA_INICIAL));
+
+        inicioNanos = System.nanoTime();
     }
 
     public ResultadoJogada jogar(Participante participante, int linha, int coluna, Acao acao) {
-        if (vencedor != null) {
+        if (resultadoPartida != null) {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
 
@@ -48,17 +52,30 @@ public class JogoCompetitivo {
         }
 
         if (jogoDoParticipante.getEstado() == EstadoPartida.VITORIA) {
-            vencedor = participante;
+            encerrarPartida(participante, ResultadoPartida.Motivo.TABULEIRO_LIMPO);
         } else if (jogoDoParticipante.getEstado() == EstadoPartida.DERROTA) {
-            vencedor = participante == Participante.PRIMEIRO
+            Participante adversario = participante == Participante.PRIMEIRO
             ? Participante.SEGUNDO
             : Participante.PRIMEIRO;
+
+            encerrarPartida(adversario, ResultadoPartida.Motivo.BOMBA_REVELADA);
         }
 
         return resultado;
     }
 
+    public void encerrarPartida(Participante vencedor, ResultadoPartida.Motivo motivo) {
+        long tempoDecorrido =  System.nanoTime() -  inicioNanos;
+        Duration duracao = Duration.ofNanos(tempoDecorrido);
+
+        resultadoPartida = new  ResultadoPartida(vencedor, motivo, duracao);
+    }
+
+    public ResultadoPartida getResultadoPartida() {
+        return resultadoPartida;
+    }
+
     public Participante getVencedor() {
-        return vencedor;
+        return resultadoPartida == null ? null : resultadoPartida.vencedor();
     }
 }
