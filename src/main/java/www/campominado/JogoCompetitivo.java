@@ -31,7 +31,7 @@ public class JogoCompetitivo {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
 
-        Jogo JogoDoParticipante = switch (participante) {
+        Jogo jogoDoParticipante = switch (participante) {
             case PRIMEIRO -> primeiro;
             case SEGUNDO -> segundo;
         };
@@ -41,15 +41,15 @@ public class JogoCompetitivo {
                 return ResultadoJogada.ABERTURA_OBRIGATORIA;
         }
 
-        ResultadoJogada resultado = JogoDoParticipante.jogar(linha, coluna, acao);
+        ResultadoJogada resultado = jogoDoParticipante.jogar(linha, coluna, acao);
 
         if  (resultado == ResultadoJogada.SEM_EXPLOSAO) {
             aberturas.add(participante);
         }
 
-        if (JogoDoParticipante.getEstado() == EstadoPartida.VITORIA) {
+        if (jogoDoParticipante.getEstado() == EstadoPartida.VITORIA) {
             vencedor = participante;
-        } else if (JogoDoParticipante.getEstado() == EstadoPartida.DERROTA) {
+        } else if (jogoDoParticipante.getEstado() == EstadoPartida.DERROTA) {
             vencedor = participante == Participante.PRIMEIRO
             ? Participante.SEGUNDO
             : Participante.PRIMEIRO;
