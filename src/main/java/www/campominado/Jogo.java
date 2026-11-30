@@ -1,6 +1,6 @@
 package www.campominado;
 
-public class Jogo {
+public class Jogo extends Partida {
     private final Tabuleiro tabuleiro;
     private EstadoPartida estado = EstadoPartida.EM_ANDAMENTO;
 
@@ -12,9 +12,14 @@ public class Jogo {
         return estado;
     }
 
+    @Override
+    public boolean estaEncerrada() {
+        return estado != EstadoPartida.EM_ANDAMENTO;
+    }
+
     public ResultadoJogada jogar(int linha, int coluna, Acao acao) {
 
-        if (estado != EstadoPartida.EM_ANDAMENTO) {
+        if (estaEncerrada()) {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
         ResultadoJogada resultado = tabuleiro.executarAcao(linha, coluna, acao);
