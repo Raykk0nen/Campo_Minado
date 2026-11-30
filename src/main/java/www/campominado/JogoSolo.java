@@ -1,10 +1,10 @@
 package www.campominado;
 
-public class Jogo extends Partida {
+public class JogoSolo extends Partida {
     private final Tabuleiro tabuleiro;
     private EstadoPartida estado = EstadoPartida.EM_ANDAMENTO;
 
-    public Jogo(Tabuleiro tabuleiro) {
+    public JogoSolo(Tabuleiro tabuleiro) {
         this.tabuleiro = tabuleiro;
     }
 

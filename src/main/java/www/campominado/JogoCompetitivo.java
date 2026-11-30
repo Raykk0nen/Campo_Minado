@@ -11,8 +11,8 @@ public class JogoCompetitivo {
     private static final int LINHA_INICIAL = 0;
     private static final int COLUNA_INICIAL = 0;
 
-    private final Jogo primeiro;
-    private final Jogo segundo;
+    private final JogoSolo primeiro;
+    private final JogoSolo segundo;
     private final EnumSet<Participante> aberturas = EnumSet.noneOf(Participante.class);
     private final long inicioNanos;
     private ResultadoPartida resultadoPartida;
@@ -22,9 +22,9 @@ public class JogoCompetitivo {
             throw new IllegalArgumentException("Dificuldade indisponível no competitivo.");
         }
 
-        primeiro = new Jogo(Tabuleiro.criarComCompartilhado(
+        primeiro = new JogoSolo(Tabuleiro.criarComCompartilhado(
                 dificuldade, semente, LINHA_INICIAL, COLUNA_INICIAL));
-        segundo = new Jogo(Tabuleiro.criarComCompartilhado(
+        segundo = new JogoSolo(Tabuleiro.criarComCompartilhado(
                 dificuldade, semente, LINHA_INICIAL, COLUNA_INICIAL));
 
         inicioNanos = System.nanoTime();
@@ -35,7 +35,7 @@ public class JogoCompetitivo {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
 
-        Jogo jogoDoParticipante = switch (participante) {
+        JogoSolo jogoDoParticipante = switch (participante) {
             case PRIMEIRO -> primeiro;
             case SEGUNDO -> segundo;
         };

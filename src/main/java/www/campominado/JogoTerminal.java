@@ -1,7 +1,5 @@
 package www.campominado;
 
-import java.sql.SQLOutput;
-
 public class JogoTerminal {
     private static final int LARGURA_CONSOLE = 120;
 
@@ -10,7 +8,7 @@ public class JogoTerminal {
 
         Dificuldade dificuldade = entrada.escolherDificuldade();
         Tabuleiro tabuleiro = new Tabuleiro(dificuldade);
-        Jogo jogo = new Jogo(tabuleiro);
+        JogoSolo jogo = new JogoSolo(tabuleiro);
 
         while (jogo.getEstado() == EstadoPartida.EM_ANDAMENTO) {
             exibirTabuleiro(tabuleiro);
