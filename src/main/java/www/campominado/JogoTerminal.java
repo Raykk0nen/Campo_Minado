@@ -10,7 +10,7 @@ public class JogoTerminal {
         Tabuleiro tabuleiro = new Tabuleiro(dificuldade);
         JogoSolo jogo = new JogoSolo(tabuleiro);
 
-        while (jogo.getEstado() == EstadoPartida.EM_ANDAMENTO) {
+        while (jogo.estaEmAndamento()) {
             exibirTabuleiro(tabuleiro);
 
             Acao acao = entrada.escolherAcao();
