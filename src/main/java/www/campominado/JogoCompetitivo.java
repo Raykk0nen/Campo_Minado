@@ -3,7 +3,7 @@ package www.campominado;
 import java.util.EnumSet;
 import java.time.Duration;
 
-public class JogoCompetitivo {
+public class JogoCompetitivo extends Partida {
     public enum Participante {
         PRIMEIRO,
         SEGUNDO
@@ -69,6 +69,11 @@ public class JogoCompetitivo {
         Duration duracao = Duration.ofNanos(tempoDecorrido);
 
         resultadoPartida = new  ResultadoPartida(vencedor, motivo, duracao);
+    }
+
+    @Override
+    public boolean estaEncerrada() {
+        return resultadoPartida != null;
     }
 
     public ResultadoPartida getResultadoPartida() {
