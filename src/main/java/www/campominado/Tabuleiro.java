@@ -197,7 +197,7 @@ public class Tabuleiro {
             return ResultadoJogada.SEM_EXPLOSAO;
         }
 
-        if (acao == Acao.MARCAR) {
+        if (acao == Acao.CAVAR) {
             if (celula.isMarcada() || celula.isRevelada()) {
                 return ResultadoJogada.SEM_EXPLOSAO;
             }
