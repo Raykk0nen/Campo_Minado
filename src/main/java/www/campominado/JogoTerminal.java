@@ -1,4 +1,6 @@
 package www.campominado;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class JogoTerminal {
     private static final int LARGURA_CONSOLE = 120;
@@ -36,6 +38,22 @@ public class JogoTerminal {
             System.out.println("\n✹ BOOM! Você cavou a bomba. GAME OVER");
         } else if (jogo.getEstado() == EstadoPartida.VITORIA) {
             System.out.println("\n:) PARABÉNS! Você Limpou o campo sem explodir!");
+        }
+
+        HistoricoPartida historico = new HistoricoPartida(Path.of("historico-partidas.txt"));
+
+        try {
+            historico.salvarSolo(dificuldade, jogo.getEstado());
+
+            var registros = historico.listar();
+            int primeiroRegistro = Math.max(0, registros.size() - 5);
+
+            System.out.println("\nÚltimas partidas:");
+            for (int i = primeiroRegistro; i < registros.size(); i++) {
+                System.out.println(registros.get(i));
+            }
+        } catch (Exception erro) {
+            throw new RuntimeException("Não foi possível acessar o histórico: "+erro.getMessage());
         }
 
         entrada.fechar();
