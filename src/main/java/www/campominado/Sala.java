@@ -3,6 +3,9 @@ package www.campominado;
 import java.util.EnumSet;
 import java.util.Random;
 import www.campominado.JogoCompetitivo.Participante;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.logging.Level;
 
 public class Sala {
     private final String host;
@@ -11,6 +14,7 @@ public class Sala {
 
     private String convidado;
     private JogoCompetitivo partida;
+    private final HistoricoPartida historico = new HistoricoPartida(Path.of("historico-partidas.txt"));
 
     public Sala(String host, Dificuldade dificuldade) {
         if (host == null || host.isBlank()) {
@@ -65,6 +69,36 @@ public class Sala {
         long semente = new Random().nextLong();
         partida = new JogoCompetitivo(dificuldade, semente);
         return partida;
+    }
+
+    public synchronized ResultadoJogada jogar(
+            Participante participante, int linha, int coluna, Acao acao) {
+        if (partida == null) {
+            throw new IllegalStateException("A partida ainda não começou.");
+        }
+
+        ResultadoJogada resultado = partida.jogar(participante, linha, coluna, acao);
+
+        if (resultado != ResultadoJogada.PARTIDA_ENCERRADA && partida.estaEncerrada()) {
+            try {
+                historico.salvarCompetitivo(dificuldade, partida.getResultadoPartida());
+            } catch (IOException erro) {
+                System.getLogger(Sala.class.getName()).log(
+                       System.Logger.Level.WARNING,
+                        "Não foi possível salvar o resultado do duelo.",
+                        erro);
+            }
+        }
+
+        return resultado;
+    }
+
+    public synchronized ResultadoPartida getResultadoPartida() {
+        if (partida == null) {
+            return null;
+        }
+
+        return partida.getResultadoPartida();
     }
 
     public String getHost() {
