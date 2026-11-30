@@ -7,10 +7,10 @@ public class Celula {
     private int bombasVizinhas;
 
     public Celula() {
-        this.temBomba = false; //Garante que toda celula nasce sem bomba (as bombas serão distribuídas depois).
-        this.revelada = false; //Garante que a célula nasce escondida.
-        this.marcada = false; //Garante que nasce sem bandeira.
-        this.bombasVizinhas = 0; //Começa a contagem de vizinhos zerada.
+        this.temBomba = false;
+        this.revelada = false;
+        this.marcada = false;
+        this.bombasVizinhas = 0;
     }
     public void revelar() {
         this.revelada = true;
@@ -24,27 +24,26 @@ public class Celula {
 
     public String getSimbolos() {
         if (this.marcada) {
-            return "⚐"; //Se tiver marcada -> Mostra "⚐"
+            return "⚐";
         }
         if (!this.revelada) {
-            return "◼"; //Se ainda não foi cavada -> Mostra "◼"
+            return "◼";
         }
         if (this.temBomba) {
-            return "✹"; //Se foi cavada e tinha bomba -> Mostra "✹"
+            return "✹";
         }
         if (this.bombasVizinhas == 0) {
-            return "◻"; //Se foi cavada, não tem bomba e o número vizinho é zero -> Mostra "◻"
+            return "◻";
         }
-        //String.valueOf() serve para converter qualquer tipo de dado (como números, booleanos, etc.) num texto.
-        return String.valueOf(bombasVizinhas); //Converte o número de vizinhos para texto e exibe (ex: "1", "2")
+        return String.valueOf(bombasVizinhas);
     }
 
     public boolean isTemBomba() {
         return this.temBomba;
-    } //Ele pega o valor atual de temBomba e devolve esse valor.
+    }
     public void setTemBomba(boolean temBomba) {
         this.temBomba = temBomba;
-    } //Ele recebe true ou false e coloca esse valor na variável.
+    }
     public boolean isRevelada() {
         return this.revelada;
     }
@@ -59,8 +58,3 @@ public class Celula {
         this.bombasVizinhas = bombasVizinhas;
     }
 }
-/*
-    get → getter: normalmente indica que o metodo retorna/consulta um valor.
-    set → setter: normalmente indica que o metodo modifica/define um valor.
-    is → getter de boolean: indica que o metodo consulta uma condição/estado que resulta em true ou false.
- */
