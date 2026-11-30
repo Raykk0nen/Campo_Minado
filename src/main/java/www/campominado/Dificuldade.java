@@ -1,6 +1,5 @@
 package www.campominado;
 
-//Enum é um tipo de class que utilizado para definir valores fixos
 public enum Dificuldade {
     INICIANTE (9, 9, 10, true),
     INTERMEDIARIO (16, 16, 40, true),
