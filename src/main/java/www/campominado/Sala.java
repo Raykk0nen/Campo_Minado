@@ -29,7 +29,7 @@ public class Sala {
         this.dificuldade = dificuldade;
     }
 
-    public void entrar(String nome) {
+    public synchronized void entrar(String nome) {
         if (convidado != null) {
             throw new IllegalStateException("A sala já está cheia.");
         }
