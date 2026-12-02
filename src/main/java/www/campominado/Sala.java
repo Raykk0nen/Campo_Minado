@@ -105,6 +105,10 @@ public class Sala {
         return host;
     }
 
+    public Dificuldade getDificuldade() {
+        return dificuldade;
+    }
+
     public String getConvidado() {
         return convidado;
     }
