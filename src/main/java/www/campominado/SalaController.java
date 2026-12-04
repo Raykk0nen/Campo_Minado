@@ -21,7 +21,7 @@ public class SalaController {
         }
     }
 
-    @GetMapping("/{codigo}/entrar")
+    @PostMapping("/{codigo}/entrar")
     public EntrarSalaResposta entrarNaSala(
             @PathVariable("codigo") String codigo,
             @RequestBody EntrarSalaPedido pedido) {
