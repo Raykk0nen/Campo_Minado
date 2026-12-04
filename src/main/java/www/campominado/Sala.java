@@ -6,6 +6,7 @@ import www.campominado.JogoCompetitivo.Participante;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.logging.Level;
+import java.util.UUID;
 
 public class Sala {
     private final String host;
@@ -15,6 +16,8 @@ public class Sala {
     private String convidado;
     private JogoCompetitivo partida;
     private final HistoricoPartida historico = new HistoricoPartida(Path.of("historico-partidas.txt"));
+    private final String tokenHost = UUID.randomUUID().toString();
+    private String tokenConvidado;
 
     public Sala(String host, Dificuldade dificuldade) {
         if (host == null || host.isBlank()) {
@@ -39,9 +42,10 @@ public class Sala {
         }
 
         convidado = nome;
+        tokenConvidado = UUID.randomUUID().toString();
     }
 
-    public void marcarPronto(Participante participante) {
+    public synchronized void marcarPronto(Participante participante) {
         if (partida != null ) {
             throw new IllegalStateException("A partida já começou.");
         }
@@ -53,7 +57,7 @@ public class Sala {
         prontos.add(participante);
     }
 
-    public JogoCompetitivo iniciarPartida(Participante participante) {
+    public synchronized JogoCompetitivo iniciarPartida(Participante participante) {
         if (participante != Participante.PRIMEIRO) {
             throw new IllegalStateException("Só o host pode começar a partida.");
         }
@@ -99,6 +103,25 @@ public class Sala {
         }
 
         return partida.getResultadoPartida();
+    }
+
+    public String getTokenHost() {
+        return tokenHost;
+    }
+    public synchronized String getTokenConvidado() {
+        return tokenConvidado;
+    }
+
+    public synchronized Participante identificarParticipante(String token) {
+        if (tokenHost.equals(token)) {
+            return Participante.PRIMEIRO;
+        }
+
+        if (tokenConvidado != null && tokenConvidado.equals(token)) {
+            return Participante.SEGUNDO;
+        }
+
+        return null;
     }
 
     public String getHost() {
