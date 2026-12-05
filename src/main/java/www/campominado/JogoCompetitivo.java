@@ -35,10 +35,7 @@ public class JogoCompetitivo extends Partida {
             return ResultadoJogada.PARTIDA_ENCERRADA;
         }
 
-        JogoSolo jogoDoParticipante = switch (participante) {
-            case PRIMEIRO -> primeiro;
-            case SEGUNDO -> segundo;
-        };
+        JogoSolo jogoDoParticipante = jogoDe(participante);
 
         if (!aberturas.contains(participante)
                 && (acao != Acao.CAVAR || linha != LINHA_INICIAL || coluna != COLUNA_INICIAL)) {
@@ -62,6 +59,17 @@ public class JogoCompetitivo extends Partida {
         }
 
         return resultado;
+    }
+
+    private JogoSolo jogoDe(Participante participante) {
+        return switch (participante) {
+            case PRIMEIRO -> primeiro;
+            case SEGUNDO -> segundo;
+        };
+    }
+
+    public String[][] consultarTabuleiro(Participante participante) {
+        return jogoDe(participante).consultarTabuleiro();
     }
 
     public void encerrarPartida(Participante vencedor, ResultadoPartida.Motivo motivo) {
