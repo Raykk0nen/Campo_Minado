@@ -30,6 +30,7 @@ public class SoloController {
 
         UUID id = UUID.randomUUID();
         SessaoSolo sessao = new SessaoSolo(dificuldade, new JogoSolo(new Tabuleiro(dificuldade)));
+        partidas.put(id, sessao);
 
         return montarVisao(id, sessao);
     }
