@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.PathVariable;
+import www.campominado.JogoCompetitivo.Participante;
 
 // O controller recebe as requisições HTTP e devolve as respostas em JSON.
 // Todas as rotas desta classe começam com /api/salas.
@@ -23,8 +24,9 @@ public class SalaController {
             // Pega o nome do host e a dificuldade do pedido e passa para o gerenciador.
             // O gerenciador cria a sala e gera um código de 6 dígitos que ainda não está em uso.
             String codigo = gerenciador.criarSala(pedido.host(), pedido.dificuldade());
-            // Devolve o código da sala para o cliente, no formato {"codigo": "123456"} (exemplo).
-            return new CriarSalaResposta(codigo);
+
+            Sala sala = gerenciador.buscarSala(codigo);
+           return new CriarSalaResposta(codigo, sala.getTokenHost());
         // Se os dados forem inválidos (ex.: host vazio ou dificuldade inválida), cai no catch.
         } catch (IllegalArgumentException erro) {
             // Transforma o erro do Java em uma resposta HTTP 400 (Bad Request).
@@ -54,7 +56,8 @@ public class SalaController {
                     codigo.strip(),
                     sala.getHost(),
                     sala.getConvidado(),
-                    sala.getDificuldade()
+                    sala.getDificuldade(),
+                    sala.getTokenHost()
             );
         } catch (IllegalArgumentException erro) {
             // HTTP 404: a busca da sala falhou, por exemplo se o código não existir.
@@ -65,18 +68,70 @@ public class SalaController {
         }
     }
 
+    @PostMapping("/{codigo}/pronto")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void marcarPronto(
+            @PathVariable("codigo") String codigo,
+            @RequestHeader(value = "X-Token-Jogador", required = false) String token) {
+        Sala sala = buscarSala(codigo);
+        Participante participante = exigirParticipante(sala, token);
+
+        try {
+            sala.marcarPronto(participante);
+        } catch (IllegalStateException erro) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, erro.getMessage(), erro);
+        }
+    }
+
+    @PostMapping("/{codigo}/pronto")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void iniciarParticipante(
+            @PathVariable("codigo") String codigo,
+            @RequestHeader(value = "X-Token-Jogador", required = false) String token) {
+        Sala sala = buscarSala(codigo);
+        Participante participante = exigirParticipante(sala, token);
+
+        if (participante != Participante.PRIMEIRO) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Só o host pode começar a partida.");
+        }
+
+        try {
+            sala.iniciarPartida(participante);
+        } catch (IllegalStateException erro) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, erro.getMessage(), erro);
+        }
+    }
+
+    private Sala buscarSala(String codigo) {
+        try {
+            return gerenciador.buscarSala(codigo);
+        }  catch (IllegalArgumentException erro) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, erro.getMessage(), erro);
+        }
+    }
+
+    private Participante exigirParticipante(Sala sala, String token) {
+        Participante participante = sala.identificarParticipante(token);
+
+        if (participante == null) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Token inválido para esta sala");
+        }
+
+        return participante;
+    }
+
     // Record é uma forma mais curta de criar uma classe para guardar dados.
     // Este representa os dados recebidos: host (quem cria a sala) e dificuldade (enum).
     // host() e dificuldade() são os métodos de acesso gerados pelo próprio Java.
     public record CriarSalaPedido(String host, Dificuldade dificuldade) {}
 
     // Este record representa a resposta da API. Só devolve o código da sala criada.
-    public record CriarSalaResposta(String codigo){}
+    public record CriarSalaResposta(String codigo, String token){}
 
     // Guarda o nome enviado pelo convidado para entrar na sala.
     public record EntrarSalaPedido(String nome) {}
 
     // Guarda os dados da sala que serão devolvidos ao cliente depois da entrada.
     public record EntrarSalaResposta(
-    String codigo, String host, String convidado,Dificuldade dificuldade) {}
+    String codigo, String host, String convidado,Dificuldade dificuldade, String token) {}
 }
