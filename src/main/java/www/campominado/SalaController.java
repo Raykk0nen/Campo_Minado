@@ -83,9 +83,9 @@ public class SalaController {
         }
     }
 
-    @PostMapping("/{codigo}/pronto")
+    @PostMapping("/{codigo}/iniciar")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void iniciarParticipante(
+    public void iniciarPartida(
             @PathVariable("codigo") String codigo,
             @RequestHeader(value = "X-Token-Jogador", required = false) String token) {
         Sala sala = buscarSala(codigo);
