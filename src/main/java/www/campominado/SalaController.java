@@ -119,6 +119,42 @@ public class SalaController {
         estado);
     }
 
+    @GetMapping("/{codigo}/partida")
+    public Sala.VisaoPartida consultarPartida(
+            @PathVariable("codigo") String codigo,
+            @RequestHeader(value = "X-Token-Jogador", required = false) String token) {
+        Sala sala = buscarSala(codigo);
+        Participante participante = exigirParticipante(sala, token);
+
+        try {
+            return sala.consultarPartida(participante);
+        } catch (IllegalStateException erro) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, erro.getMessage(), erro);
+        }
+    }
+
+    @PostMapping("/{codigo}/partida/jogadas")
+    public JogadaResposta jogar(
+            @PathVariable("codigo") String codigo,
+            @RequestHeader(value = "X-Token-Jogador", required = false) String token,
+            @RequestBody JogadaPedido pedido) {
+        Sala sala = buscarSala(codigo);
+        Participante participante = exigirParticipante(sala, token);
+
+        if (pedido.linha() == null || pedido.coluna() == null || pedido.acao() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Informe a linha, a coluna e a ação.");
+        }
+        try {
+            ResultadoJogada resultado =
+                    sala.jogar(participante, pedido.linha(), pedido.coluna(), pedido.acao());
+
+            return new JogadaResposta(resultado);
+        } catch (IllegalStateException erro) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, erro.getMessage(), erro);
+        }
+    }
+
     private Sala buscarSala(String codigo) {
         try {
             return gerenciador.buscarSala(codigo);
@@ -147,6 +183,10 @@ public class SalaController {
     // Este representa os dados recebidos: host (quem cria a sala) e dificuldade (enum).
     // host() e dificuldade() são os métodos de acesso gerados pelo próprio Java.
     public record CriarSalaPedido(String host, Dificuldade dificuldade) {}
+
+    public record JogadaPedido (Integer linha, Integer coluna, Acao acao) {}
+
+    public record JogadaResposta(ResultadoJogada resultado) {}
 
     // Este record representa a resposta da API. Só devolve o código da sala criada.
     public record CriarSalaResposta(String codigo, String token){}
