@@ -32,4 +32,18 @@ public class JogoSolo extends Partida {
 
         return resultado;
     }
+
+    public String[][] consultarTabuleiro() {
+        int linhas = tabuleiro.getLinhas();
+        int colunas = tabuleiro.getColunas();
+        String[][] visao = new String[linhas][colunas];
+
+        for (int linha = 0 ; linha < linhas; linha++) {
+            for (int coluna = 0 ; coluna < colunas; coluna++) {
+                visao[linha][coluna] = tabuleiro.getSimboloVisivel(linha, coluna);
+            }
+        }
+
+        return visao;
+    }
 }
