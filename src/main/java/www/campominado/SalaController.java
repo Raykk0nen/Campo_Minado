@@ -57,7 +57,7 @@ public class SalaController {
                     sala.getHost(),
                     sala.getConvidado(),
                     sala.getDificuldade(),
-                    sala.getTokenHost()
+                    sala.getTokenConvidado()
             );
         } catch (IllegalArgumentException erro) {
             // HTTP 404: a busca da sala falhou, por exemplo se o código não existir.
