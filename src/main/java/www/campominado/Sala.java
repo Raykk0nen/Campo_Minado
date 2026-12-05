@@ -97,6 +97,24 @@ public class Sala {
         return resultado;
     }
 
+    public synchronized VisaoPartida consultarPartida(Participante participante) {
+        if  (partida == null) {
+            throw new IllegalStateException("A partida ainda não começou.");
+        }
+
+        return new VisaoPartida(
+                partida.consultarTabuleiro(participante),
+                partida.estaEncerrada(),
+                partida.getResultadoPartida()
+        );
+    }
+
+    public record VisaoPartida(
+            String[][] tabuleiro,
+            boolean encerrada,
+            ResultadoPartida resultado
+    ) {}
+
     public synchronized ResultadoPartida getResultadoPartida() {
         if (partida == null) {
             return null;
