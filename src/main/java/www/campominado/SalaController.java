@@ -102,6 +102,23 @@ public class SalaController {
         }
     }
 
+    @GetMapping("/{codigo}")
+    public ConsultarSalaResposta consultarSala(
+            @PathVariable("codigo") String codigo,
+            @RequestHeader(value = "X-Token-Jogador",  required = false) String token){
+        Sala sala = buscarSala(codigo);
+        Participante participante = exigirParticipante(sala, token);
+        Sala.EstadoSala estado = sala.consultarEstado();
+
+        boolean podeIniciar = participante == Participante.PRIMEIRO
+                && estado.hostPronto()
+                && estado.convidadoPronto()
+                && !estado.partidaIniciada();
+
+        return new ConsultarSalaResposta(codigo.strip(), participante, podeIniciar,
+        estado);
+    }
+
     private Sala buscarSala(String codigo) {
         try {
             return gerenciador.buscarSala(codigo);
@@ -119,6 +136,12 @@ public class SalaController {
 
         return participante;
     }
+
+    public record ConsultarSalaResposta(
+            String codigo,
+            Participante participante,
+            boolean podeIniciada,
+            Sala.EstadoSala estado) {}
 
     // Record é uma forma mais curta de criar uma classe para guardar dados.
     // Este representa os dados recebidos: host (quem cria a sala) e dificuldade (enum).
