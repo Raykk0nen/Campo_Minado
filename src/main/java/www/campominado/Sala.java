@@ -105,6 +105,28 @@ public class Sala {
         return partida.getResultadoPartida();
     }
 
+    public synchronized EstadoSala consultarEstado() {
+        return new EstadoSala(
+                host,
+                convidado,
+                dificuldade,
+                prontos.contains(Participante.PRIMEIRO),
+                prontos.contains(Participante.SEGUNDO),
+                partida != null,
+                partida != null && partida.estaEncerrada()
+        );
+    }
+
+    public record EstadoSala(
+            String host,
+            String convidado,
+            Dificuldade dificuldade,
+            boolean hostPronto,
+            boolean convidadoPronto,
+            boolean partidaIniciada,
+            boolean partidaEncerrada
+    ) {}
+
     public String getTokenHost() {
         return tokenHost;
     }
