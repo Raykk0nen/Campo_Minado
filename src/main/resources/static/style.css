@@ -392,6 +392,9 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
 .board-cell:hover:not(:disabled) { border-color: var(--accent); }
 .board-cell:disabled { cursor: default; }
 
+.result-facts { display: flex; flex-wrap: wrap; gap: .65rem 1.3rem; }
+.result-facts dt { color: var(--muted); font-size: .8rem; }
+.result-facts dd { font-weight: 700; }
 .sr-only {
   position: absolute;
   width: 1px;

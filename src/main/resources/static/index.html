@@ -220,6 +220,23 @@
         <template id="modelo-casa"><button class="tile board-cell" type="button"></button></template>
       </div>
     </section>
+
+    <section id="resultado" class="view narrow" aria-labelledby="titulo-resultado">
+      <a class="back" href="#modos"><span aria-hidden="true">←</span> Modos</a>
+      <div class="panel result-panel">
+        <h1 id="titulo-resultado">Resultado da partida</h1>
+        <p id="resumo-resultado">O resultado aparece quando a partida termina.</p>
+        <dl class="result-facts" id="detalhes-resultado" hidden>
+          <div><dt>Modo</dt><dd id="modo-resultado"></dd></div>
+          <div><dt>Dificuldade</dt><dd id="dificuldade-resultado"></dd></div>
+          <div id="linha-tempo-resultado"><dt>Tempo</dt><dd id="tempo-resultado"></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button primary" href="#modos">Jogar de novo <span aria-hidden="true">→</span></a>
+          <a class="button secondary" aria-disabled="true">Ver histórico</a>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
