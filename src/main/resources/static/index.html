@@ -14,6 +14,7 @@
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         Campo Minado
       </a>
+      <a class="history-link" href="#historico"><span aria-hidden="true">◷</span> Histórico</a>
     </div>
   </header>
 
@@ -233,8 +234,19 @@
         </dl>
         <div class="actions">
           <a class="button primary" href="#modos">Jogar de novo <span aria-hidden="true">→</span></a>
-          <a class="button secondary" aria-disabled="true">Ver histórico</a>
+          <a class="button secondary" href="#historico">Ver histórico</a>
         </div>
+      </div>
+    </section>
+
+    <section id="historico" class="view narrow" aria-labelledby="titulo-historico">
+      <a class="back" href="#inicio"><span aria-hidden="true">←</span> Início</a>
+      <h1 id="titulo-historico">Histórico</h1>
+      <div class="panel history-panel">
+        <p class="feedback" id="mensagem-historico" role="status"></p>
+        <p class="empty-state" id="historico-vazio">As partidas concluídas aparecem aqui.</p>
+        <ul class="history-list" id="lista-historico"></ul>
+        <template id="modelo-partida-historico"><li></li></template>
       </div>
     </section>
   </main>

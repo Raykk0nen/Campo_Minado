@@ -395,6 +395,10 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
 .result-facts { display: flex; flex-wrap: wrap; gap: .65rem 1.3rem; }
 .result-facts dt { color: var(--muted); font-size: .8rem; }
 .result-facts dd { font-weight: 700; }
+.history-list { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.history-list li { padding: .65rem .8rem; border: 1px solid var(--edge); border-radius: .45rem; overflow-wrap: anywhere; }
+.history-list:not(:empty) { margin-top: .65rem; }
+
 .sr-only {
   position: absolute;
   width: 1px;
