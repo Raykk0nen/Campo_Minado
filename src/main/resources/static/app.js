@@ -1,12 +1,13 @@
 const porId = (id) => document.getElementById(id);
 const tabuleiro = porId("tabuleiro");
 const modeloCasa = porId("modelo-casa");
-const botoesAcao = [...document.querySelectorAll("[data-acao]")];
 const botaoPronto = porId("marcar-pronto");
 const botaoIniciar = porId("iniciar-competitivo");
 
 const chaveSessao = "campo-minado:sessao";
 const intervaloConsulta = 1000;
+const intervaloToqueDuplo = 300;
+const toquesPendentes = new Map();
 const nomesDificuldade = Object.fromEntries(
     [...document.querySelectorAll('#form-solo input[name="dificuldade"]')].map((opcao) => [
         opcao.value, opcao.closest("label").querySelector("strong").textContent
@@ -23,7 +24,8 @@ const mensagensJogada = {
 };
 
 let sessao = recuperarSessao();
-let acao = "CAVAR";
+let ultimoPonteiro;
+let versaoControles = 0;
 let consultaAtual;
 let proximaConsulta;
 
@@ -112,7 +114,6 @@ function ligarFormulario(id, mensagem, criarSessao, explicarErro) {
             cancelarConsulta();
             sessao = novaSessao;
             guardarSessao(sessao);
-            selecionarAcao("CAVAR");
             mostrarMensagem("mensagem-partida");
             mostrarMensagem("mensagem-sala");
             limparSala();
@@ -286,17 +287,6 @@ porId("copiar-codigo").addEventListener("click", async () => {
     }
 });
 
-function selecionarAcao(novaAcao) {
-    acao = novaAcao;
-    for (const botao of botoesAcao) {
-        botao.setAttribute("aria-pressed", String(botao.dataset.acao === acao));
-    }
-}
-
-for (const botao of botoesAcao) {
-    botao.addEventListener("click", () => selecionarAcao(botao.dataset.acao));
-}
-
 function montarCasas(linhas, colunas) {
     if (tabuleiro.dataset.colunas === String(colunas) && tabuleiro.children.length === linhas * colunas) {
         return;
@@ -308,6 +298,7 @@ function montarCasas(linhas, colunas) {
             const casa = modeloCasa.content.firstElementChild.cloneNode(true);
             casa.dataset.linha = String(linha);
             casa.dataset.coluna = String(coluna);
+            casa.setAttribute("aria-keyshortcuts", "F");
             casas.append(casa);
         }
     }
@@ -358,7 +349,6 @@ function desenharTabuleiro(matriz, encerrada, aberturaPendente) {
 
 function ocultarTabuleiro() {
     porId("area-tabuleiro").hidden = true;
-    for (const botao of botoesAcao) botao.disabled = true;
 }
 
 function atualizarPartida(atual, visao, resultadoJogada) {
@@ -375,10 +365,6 @@ function atualizarPartida(atual, visao, resultadoJogada) {
     porId("aviso-tabuleiro").hidden = true;
     porId("area-tabuleiro").hidden = false;
     desenharTabuleiro(visao.tabuleiro, encerrada, aberturaPendente);
-    if (aberturaPendente) selecionarAcao("CAVAR");
-    for (const botao of botoesAcao) {
-        botao.disabled = encerrada || (aberturaPendente && botao.dataset.acao !== "CAVAR");
-    }
 
     if (encerrada) {
         mostrarMensagem("mensagem-partida", "Partida encerrada.");
@@ -393,11 +379,32 @@ function atualizarPartida(atual, visao, resultadoJogada) {
     atual.falhaConsulta = false;
 }
 
-// Um único ouvinte cuida dos cliques em todas as casas do tabuleiro.
-tabuleiro.addEventListener("click", async (evento) => {
-    const casa = evento.target.closest(".board-cell");
+// Mouse, teclado e toque passam pela mesma fila de jogadas.
+function enfileirarJogada(casa, gesto) {
     const atual = sessao;
-    if (!casa || !atual?.visao || atual.ocupada || atual.encerrada) return;
+    if (!atual?.visao || casa.disabled || !continuaNaTela(atual, "partida")) return;
+
+    const versao = versaoControles;
+    atual.filaJogadas = (atual.filaJogadas ?? Promise.resolve()).then(() => {
+        if (versao === versaoControles) return enviarJogada(atual, casa, gesto);
+    });
+}
+
+function acaoDaCasa(casa, gesto) {
+    const marcada = casa.dataset.simbolo === "⚐";
+    if (casa.classList.contains("is-focus")) {
+        return gesto === "bandeira" ? null : "CAVAR";
+    }
+    if (gesto === "bandeira") return marcada ? "DESMARCAR" : "MARCAR";
+    if (gesto === "toque") return marcada ? "DESMARCAR" : "CAVAR";
+    return marcada ? null : "CAVAR";
+}
+
+async function enviarJogada(atual, casa, gesto) {
+    if (!continuaNaTela(atual, "partida") || atual.encerrada || casa.disabled || !casa.isConnected) return;
+
+    const acao = acaoDaCasa(casa, gesto);
+    if (!acao) return;
 
     cancelarConsulta();
     atual.ocupada = true;
@@ -427,6 +434,65 @@ tabuleiro.addEventListener("click", async (evento) => {
             proximaConsulta = setTimeout(() => consultarCompetitivo(atual, "partida"), intervaloConsulta);
         }
     }
+}
+
+// Um toque espera a janela do segundo. No toque duplo, só a bandeira é enviada.
+function tocarCasa(casa) {
+    if (casa.classList.contains("is-focus")) {
+        enfileirarJogada(casa, "cavar");
+        return;
+    }
+
+    if (toquesPendentes.has(casa)) {
+        clearTimeout(toquesPendentes.get(casa));
+        toquesPendentes.delete(casa);
+        enfileirarJogada(casa, "bandeira");
+        return;
+    }
+
+    const espera = setTimeout(() => {
+        toquesPendentes.delete(casa);
+        enfileirarJogada(casa, "toque");
+    }, intervaloToqueDuplo);
+    toquesPendentes.set(casa, espera);
+}
+
+function veioDeToque(evento, casa) {
+    if (evento.pointerType) return evento.pointerType === "touch";
+    return ultimoPonteiro?.casa === casa && ultimoPonteiro.tipo === "touch";
+}
+
+tabuleiro.addEventListener("pointerdown", (evento) => {
+    ultimoPonteiro = { casa: evento.target.closest(".board-cell"), tipo: evento.pointerType };
+});
+
+tabuleiro.addEventListener("pointercancel", () => { ultimoPonteiro = null; });
+
+tabuleiro.addEventListener("click", (evento) => {
+    const casa = evento.target.closest(".board-cell");
+    if (!casa || casa.disabled) return;
+
+    const toque = evento.detail > 0 && veioDeToque(evento, casa);
+    ultimoPonteiro = null;
+    if (toque) tocarCasa(casa);
+    else enfileirarJogada(casa, "cavar");
+});
+
+tabuleiro.addEventListener("contextmenu", (evento) => {
+    const casa = evento.target.closest(".board-cell");
+    if (!casa) return;
+
+    evento.preventDefault();
+    if (!veioDeToque(evento, casa)) enfileirarJogada(casa, "bandeira");
+});
+
+tabuleiro.addEventListener("keydown", (evento) => {
+    if (evento.key.toLowerCase() !== "f" || evento.repeat || evento.ctrlKey || evento.altKey || evento.metaKey) return;
+
+    const casa = evento.target.closest(".board-cell");
+    if (!casa) return;
+    evento.preventDefault();
+    enfileirarJogada(casa, "bandeira");
 });
 
 function formatarTempo(duracao) {
@@ -490,6 +556,10 @@ async function carregarHistorico(sinal) {
 
 async function atualizarTela() {
     cancelarConsulta();
+    versaoControles++;
+    for (const espera of toquesPendentes.values()) clearTimeout(espera);
+    toquesPendentes.clear();
+    ultimoPonteiro = null;
     const tela = telaAtual();
     const atual = sessao;
 

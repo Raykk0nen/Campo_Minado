@@ -353,7 +353,7 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
 .player-status { color: var(--muted); }
 .player-status[data-pronto="true"] { color: var(--accent); }
 
-.actions, .game-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 
 .game-heading {
   display: flex;
@@ -367,7 +367,13 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
 .game-heading .meta { margin-bottom: .4rem; }
 .game-level, .board-placeholder, .empty-state, .result-panel > p { color: var(--muted); line-height: 1.55; }
 .game-panel, .result-panel { display: grid; gap: .9rem; }
-.game-toolbar .button[aria-pressed="true"] { border-color: #9fba57; color: var(--accent); }
+.game-controls { color: var(--muted); line-height: 1.5; }
+.controls-touch { display: none; }
+
+@media (hover: none) and (pointer: coarse) {
+  .controls-mouse { display: none; }
+  .controls-touch { display: inline; }
+}
 
 .board-scroll {
   max-height: 65vh;
