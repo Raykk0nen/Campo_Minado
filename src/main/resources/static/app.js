@@ -166,6 +166,7 @@ function mostrarStatusJogador(id, pronto) {
 }
 
 function limparSala() {
+    porId("retrato-convidado").dataset.presente = "false";
     porId("codigo-sala").value = "—";
     for (const id of ["dificuldade-sala", "nome-host", "nome-convidado"]) porId(id).textContent = "—";
     porId("copiar-codigo").disabled = true;
@@ -189,6 +190,7 @@ function atualizarSala(atual, resposta) {
     porId("dificuldade-sala").textContent = nomesDificuldade[estado.dificuldade];
     porId("nome-host").textContent = estado.host;
     porId("nome-convidado").textContent = estado.convidado ?? "—";
+    porId("retrato-convidado").dataset.presente = String(Boolean(estado.convidado));
     porId("copiar-codigo").disabled = false;
     mostrarStatusJogador("status-host", estado.hostPronto);
     mostrarStatusJogador("status-convidado", estado.convidadoPronto);

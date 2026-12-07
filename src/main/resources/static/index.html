@@ -34,16 +34,12 @@
       <h1 id="titulo-modos">Escolha o modo</h1>
       <div class="mode-grid">
         <a class="mode-card" href="#dificuldade-solo">
-          <span class="mode-symbol" aria-hidden="true">▦</span>
+          <span class="retrato retrato-solo" aria-hidden="true"></span>
           <strong>Solo</strong>
-          <span>Limpe o tabuleiro no seu ritmo.</span>
-          <span class="mode-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="mode-card" href="#competitivo">
-          <span class="mode-symbol" aria-hidden="true">⚑</span>
+          <span class="retrato retrato-duelo" aria-hidden="true"></span>
           <strong>Competitivo</strong>
-          <span>Dispute contra outra pessoa no mesmo mapa.</span>
-          <span class="mode-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
@@ -152,11 +148,11 @@
         <p class="lobby-level"><span class="meta">Dificuldade</span> <strong id="dificuldade-sala">—</strong></p>
         <dl class="player-list">
           <div class="player-row">
-            <dt><span class="meta">Anfitrião</span><strong id="nome-host">—</strong></dt>
+            <dt><span class="retrato retrato-solo" aria-hidden="true"></span><span class="meta">Anfitrião</span><strong id="nome-host">—</strong></dt>
             <dd><span class="player-status" id="status-host">Aguardando</span></dd>
           </div>
           <div class="player-row">
-            <dt><span class="meta">Convidado</span><strong id="nome-convidado">—</strong></dt>
+            <dt><span class="retrato retrato-convidado" id="retrato-convidado" data-presente="false" aria-hidden="true"></span><span class="meta">Convidado</span><strong id="nome-convidado">—</strong></dt>
             <dd><span class="player-status" id="status-convidado">Aguardando</span></dd>
           </div>
         </dl>
