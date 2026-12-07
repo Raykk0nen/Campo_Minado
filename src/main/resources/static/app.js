@@ -363,6 +363,7 @@ function atualizarPartida(atual, visao, resultadoJogada) {
     if (!competitivo) atual.dificuldade = visao.dificuldade;
 
     porId("modo-partida").textContent = atual.modo;
+    porId("retrato-partida").classList.toggle("retrato-convidado", competitivo && atual.participante === "SEGUNDO");
     porId("dificuldade-partida").textContent = nomesDificuldade[atual.dificuldade];
     porId("aviso-tabuleiro").hidden = true;
     porId("area-tabuleiro").hidden = false;
