@@ -606,6 +606,108 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
   .game-heading .game-level { font-size: .85rem; }
 }
 
+.efeito {
+  position: absolute;
+  display: block;
+  width: var(--largura);
+  aspect-ratio: 1;
+}
+
+.efeito::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("arte/atmosfera.png") var(--sprite) center / 300% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.fumaca {
+  --sprite: left;
+  --largura: 18%;
+  top: var(--base-y);
+  left: var(--base-x);
+  opacity: 0;
+  transform-origin: 15% 90%;
+  animation: subir-fumaca var(--duracao, 10s) steps(24, end) var(--atraso, 0s) infinite;
+}
+
+.fumaca-oeste { --base-x: 11%; --base-y: 24%; }
+.fumaca-leste { --base-x: 69%; --base-y: 19%; --largura: 16%; }
+.fumaca:nth-of-type(2) { --atraso: -3.3s; }
+.fumaca:nth-of-type(3) { --atraso: -6.6s; }
+.fumaca:nth-of-type(4) { --atraso: -1.7s; }
+.fumaca:nth-of-type(5) { --atraso: -5s; }
+.fumaca:nth-of-type(6) { --atraso: -8.3s; }
+
+.nuvem {
+  --sprite: center;
+  --largura: 26%;
+  top: -13%;
+  left: -29%;
+  opacity: .67;
+  animation: mover-nuvem 38s linear -9s infinite;
+}
+
+.nuvem-distante { --largura: 21%; top: -5%; opacity: .45; animation-duration: 53s; animation-delay: -33s; }
+
+.grama {
+  --sprite: right;
+  --largura: 11%;
+  bottom: 3%;
+  left: 18%;
+  transform-origin: 50% 68%;
+  animation: balancar-grama 3.2s steps(5, end) infinite alternate;
+}
+
+.grama-direita { --largura: 9%; left: 78%; bottom: 8%; animation-delay: -1.4s; }
+.grama-meio { --largura: 5%; left: 36%; bottom: 23%; animation-delay: -.8s; }
+
+.farol {
+  position: absolute;
+  left: 90.35%;
+  top: 39.25%;
+  width: 2.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(#ffe7a4cc, #ffba4a5c 35%, transparent 71%);
+  animation: piscar-farol 4.6s ease-in-out infinite;
+}
+
+body:has(#partida:target) .cenario-retro::after {
+  background: linear-gradient(180deg, #0e1020a8, #0e102063 55%, #0e1020a8);
+}
+
+body:has(#partida:target) .grama { opacity: .48; }
+
+@keyframes subir-fumaca {
+  0% { transform: translate(0, 23%) scale(.5); opacity: 0; }
+  21% { opacity: .72; }
+  62% { opacity: .51; }
+  100% { transform: translate(55%, -79%) scale(1.3); opacity: 0; }
+}
+
+@keyframes mover-nuvem {
+  to { transform: translateX(640%); }
+}
+
+@keyframes balancar-grama {
+  from { transform: skewX(-5deg); }
+  to { transform: skewX(7deg); }
+}
+
+@keyframes piscar-farol {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cenario-tela .efeito, .cenario-tela .farol { animation: none; }
+  .fumaca:nth-of-type(1), .fumaca:nth-of-type(4) { opacity: .48; }
+  .nuvem { left: 23%; }
+  .nuvem-distante { left: 72%; }
+}
+
 @media (forced-colors: active) {
   .primary, .level:has(input:checked), .tile.is-focus { border: 2px solid Highlight; }
   .tile.is-open { border-style: dotted; }
