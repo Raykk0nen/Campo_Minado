@@ -464,7 +464,10 @@ main:has(> .view:target:not(#inicio)) > #inicio { display: none; }
 }
 
 .retrato-duelo::before { background-position: right 30%; }
-.retrato-convidado::before { background: url("arte/retrato-azul.png") center 30% / cover no-repeat; }
+.retrato-verde::before, .retrato-convidado::before {
+  background: url("arte/retrato-verde.png") center 30% / cover no-repeat;
+}
+.retrato-convidado::before { background-image: url("arte/retrato-azul.png"); }
 
 .retrato-convidado[data-presente="false"] {
   background: linear-gradient(145deg, #385c8d, #253550 70%);
