@@ -708,6 +708,45 @@ body:has(#partida:target) .grama { opacity: .48; }
   .nuvem-distante { left: 72%; }
 }
 
+.hero h1 { position: relative; }
+.hero .hero-emblema { position: relative; z-index: 1; clip-path: inset(64% 0 0); }
+
+.hero .emblema-soldado {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  clip-path: inset(0 0 29% 0);
+  animation: descanso-soldado 2.6s steps(4, end) infinite alternate;
+}
+
+.retrato::before {
+  transform: scale(1.055);
+  animation: descanso-retrato 4s steps(5, end) infinite alternate;
+}
+
+.retrato-duelo::before, .retrato-convidado::before { animation-delay: -1.7s; }
+
+.retrato-convidado[data-presente="false"]::before {
+  transform: none;
+  animation: none;
+}
+
+@keyframes descanso-soldado {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@keyframes descanso-retrato {
+  from { transform: scale(1.055) translate(-.5%, 0); }
+  to { transform: scale(1.055) translate(.5%, -1.1%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .emblema-soldado, .retrato::before { animation: none; }
+}
+
 @media (forced-colors: active) {
   .primary, .level:has(input:checked), .tile.is-focus { border: 2px solid Highlight; }
   .tile.is-open { border-style: dotted; }
