@@ -166,33 +166,36 @@
 
     <section id="partida" class="view game-view" aria-labelledby="titulo-partida">
       <a class="back" href="#modos"><span aria-hidden="true">←</span> Modos</a>
-      <div class="game-heading">
-        <div><p class="meta" id="modo-partida"></p><h1 id="titulo-partida">Tabuleiro</h1></div>
-        <p class="game-level" id="dificuldade-partida"></p>
-      </div>
-      <div class="panel game-panel">
-        <p class="game-controls" id="instrucoes-tabuleiro">
-          <span class="controls-mouse">Esquerdo cava, direito alterna a bandeira. No teclado, use Enter e F.</span>
-          <span class="controls-touch">Um toque cava, dois toques marcam. Toque na bandeira para remover.</span>
-        </p>
-        <p class="feedback" id="mensagem-partida" role="status"></p>
-        <p class="board-placeholder" id="aviso-tabuleiro">O tabuleiro fica disponível quando a partida começa.</p>
-        <div class="board-scroll" id="area-tabuleiro" tabindex="0" role="region" aria-label="Tabuleiro da partida" aria-describedby="instrucoes-tabuleiro">
-          <div class="game-board" id="tabuleiro" style="--colunas: 9">
-            <div class="placeholder-tiles" aria-hidden="true">
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
-            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+      <div class="game-shell">
+        <div class="game-heading panel">
+          <span class="retrato retrato-solo" aria-hidden="true"></span>
+          <div><p class="meta" id="modo-partida"></p><h1 id="titulo-partida">Tabuleiro</h1></div>
+          <p class="game-level" id="dificuldade-partida"></p>
+        </div>
+        <div class="panel game-panel">
+          <p class="game-controls" id="instrucoes-tabuleiro">
+            <span class="controls-mouse">Esquerdo cava, direito alterna a bandeira. No teclado, use Enter e F.</span>
+            <span class="controls-touch">Um toque cava, dois toques marcam. Toque na bandeira para remover.</span>
+          </p>
+          <p class="feedback" id="mensagem-partida" role="status"></p>
+          <p class="board-placeholder" id="aviso-tabuleiro">O tabuleiro fica disponível quando a partida começa.</p>
+          <div class="board-scroll" id="area-tabuleiro" tabindex="0" role="region" aria-label="Tabuleiro da partida" aria-describedby="instrucoes-tabuleiro">
+            <div class="game-board" id="tabuleiro" style="--colunas: 9">
+              <div class="placeholder-tiles" aria-hidden="true">
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              </div>
             </div>
           </div>
+          <template id="modelo-casa"><button class="tile board-cell" type="button"></button></template>
         </div>
-        <template id="modelo-casa"><button class="tile board-cell" type="button"></button></template>
       </div>
     </section>
 
