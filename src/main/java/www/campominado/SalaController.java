@@ -176,7 +176,7 @@ public class SalaController {
     public record ConsultarSalaResposta(
             String codigo,
             Participante participante,
-            boolean podeIniciada,
+            boolean podeIniciar,
             Sala.EstadoSala estado) {}
 
     // Record é uma forma mais curta de criar uma classe para guardar dados.
