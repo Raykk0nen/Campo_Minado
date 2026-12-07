@@ -53,19 +53,97 @@
       <a class="back" href="#inicio"><span aria-hidden="true">←</span> Início</a>
       <h1 id="titulo-modos">Escolha o modo</h1>
       <div class="mode-grid">
-        <a class="mode-card" aria-disabled="true">
+        <a class="mode-card" href="#dificuldade-solo">
           <span class="mode-symbol" aria-hidden="true">▦</span>
           <strong>Solo</strong>
           <span>Limpe o tabuleiro no seu ritmo.</span>
           <span class="mode-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="mode-card" aria-disabled="true">
+        <a class="mode-card" href="#competitivo">
           <span class="mode-symbol" aria-hidden="true">⚑</span>
           <strong>Competitivo</strong>
           <span>Dispute contra outra pessoa no mesmo mapa.</span>
           <span class="mode-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
+    </section>
+
+    <section id="dificuldade-solo" class="view narrow" aria-labelledby="titulo-dificuldade-solo">
+      <a class="back" href="#modos"><span aria-hidden="true">←</span> Modos</a>
+      <h1 id="titulo-dificuldade-solo">Dificuldade solo</h1>
+      <form class="panel form-stack" id="form-solo">
+        <fieldset class="level-list">
+          <legend class="sr-only">Escolha a dificuldade</legend>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="INICIANTE" checked>
+            <span class="level-copy"><strong>Iniciante</strong><small>9 × 9 casas · 10 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="INTERMEDIARIO">
+            <span class="level-copy"><strong>Intermediário</strong><small>16 × 16 casas · 40 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="AVANCADO">
+            <span class="level-copy"><strong>Avançado</strong><small>16 × 30 casas · 99 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="MEGA_BRAIN">
+            <span class="level-copy"><strong>Mega-Brain</strong><small>50 × 50 casas · 500 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="TUNG_TUNG_GOD">
+            <span class="level-copy"><strong>Tung-Tung-God</strong><small>100 × 100 casas · 2.000 minas</small></span>
+          </label>
+        </fieldset>
+        <p class="feedback" id="mensagem-solo" role="status"></p>
+        <button class="button primary" type="submit" disabled>Começar partida <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="competitivo" class="view narrow" aria-labelledby="titulo-competitivo">
+      <a class="back" href="#modos"><span aria-hidden="true">←</span> Modos</a>
+      <h1 id="titulo-competitivo">Competitivo</h1>
+      <div class="mode-grid">
+        <a class="mode-card" href="#dificuldade-competitivo">
+          <span class="mode-symbol" aria-hidden="true">+</span>
+          <strong>Criar sala</strong>
+          <span>Escolha a dificuldade e compartilhe o código.</span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="mode-card" aria-disabled="true">
+          <span class="mode-symbol" aria-hidden="true">#</span>
+          <strong>Entrar com código</strong>
+          <span>Use o código que o anfitrião te enviou.</span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="dificuldade-competitivo" class="view narrow" aria-labelledby="titulo-dificuldade-competitivo">
+      <a class="back" href="#competitivo"><span aria-hidden="true">←</span> Competitivo</a>
+      <h1 id="titulo-dificuldade-competitivo">Dificuldade competitiva</h1>
+      <form class="panel form-stack" id="form-criar-sala">
+        <fieldset class="level-list">
+          <legend class="sr-only">Escolha a dificuldade</legend>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="INICIANTE" checked>
+            <span class="level-copy"><strong>Iniciante</strong><small>9 × 9 casas · 10 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="INTERMEDIARIO">
+            <span class="level-copy"><strong>Intermediário</strong><small>16 × 16 casas · 40 minas</small></span>
+          </label>
+          <label class="level">
+            <input type="radio" name="dificuldade" value="AVANCADO">
+            <span class="level-copy"><strong>Avançado</strong><small>16 × 30 casas · 99 minas</small></span>
+          </label>
+        </fieldset>
+        <label class="field">Seu nome
+          <input type="text" name="host" autocomplete="nickname" required>
+        </label>
+        <p class="feedback" id="mensagem-criar-sala" role="status"></p>
+        <button class="button primary" type="submit" disabled>Criar sala <span aria-hidden="true">→</span></button>
+      </form>
     </section>
   </main>
 </body>
