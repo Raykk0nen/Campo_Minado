@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1517">
+  <title>Campo Minado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Campo Minado
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="inicio" class="view" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="titulo-inicio">Campo <span>Minado</span></h1>
+          <p>Abra as casas, marque as minas e limpe o campo. Jogue solo ou dispute o mesmo tabuleiro com outra pessoa.</p>
+          <button class="button primary" type="button" disabled>Iniciar <span aria-hidden="true">→</span></button>
+        </div>
+        <figure class="hero-board">
+          <figcaption><span class="caption-dot" aria-hidden="true"></span> Prévia do tabuleiro</figcaption>
+          <div class="board-preview" aria-hidden="true">
+            <div class="preview-columns"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div>
+            <div class="preview-rows"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+            <div class="preview-tiles">
+              <span class="tile is-open"></span><span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile is-open is-two">2</span><span class="tile"></span><span class="tile is-flagged">⚑</span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile is-open is-one">1</span><span class="tile is-open is-two">2</span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open"></span><span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile is-focus"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile is-open is-one">1</span><span class="tile is-open is-two">2</span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+              <span class="tile is-open"></span><span class="tile is-open is-one">1</span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            </div>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="sample"></i> Fechada</span>
+            <span><i class="sample sample-open"></i> Aberta</span>
+            <span><i class="sample sample-flag">⚑</i> Marcada</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
