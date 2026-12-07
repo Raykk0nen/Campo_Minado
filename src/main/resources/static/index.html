@@ -23,7 +23,7 @@
         <div class="hero-copy">
           <h1 id="titulo-inicio">Campo <span>Minado</span></h1>
           <p>Abra as casas, marque as minas e limpe o campo. Jogue solo ou dispute o mesmo tabuleiro com outra pessoa.</p>
-          <button class="button primary" type="button" disabled>Iniciar <span aria-hidden="true">→</span></button>
+          <a class="button primary" href="#modos">Iniciar <span aria-hidden="true">→</span></a>
         </div>
         <figure class="hero-board">
           <figcaption><span class="caption-dot" aria-hidden="true"></span> Prévia do tabuleiro</figcaption>
@@ -46,6 +46,25 @@
             <span><i class="sample sample-flag">⚑</i> Marcada</span>
           </div>
         </figure>
+      </div>
+    </section>
+
+    <section id="modos" class="view narrow" aria-labelledby="titulo-modos">
+      <a class="back" href="#inicio"><span aria-hidden="true">←</span> Início</a>
+      <h1 id="titulo-modos">Escolha o modo</h1>
+      <div class="mode-grid">
+        <a class="mode-card" aria-disabled="true">
+          <span class="mode-symbol" aria-hidden="true">▦</span>
+          <strong>Solo</strong>
+          <span>Limpe o tabuleiro no seu ritmo.</span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="mode-card" aria-disabled="true">
+          <span class="mode-symbol" aria-hidden="true">⚑</span>
+          <strong>Competitivo</strong>
+          <span>Dispute contra outra pessoa no mesmo mapa.</span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   </main>
