@@ -32,20 +32,24 @@ public class HistoricoPartida {
     }
 
     public List<String> listar() throws IOException{
-        try {
-            return Files.readAllLines(arquivo, StandardCharsets.UTF_8);
-        } catch (NoSuchFileException error) {
-            return List.of();
+        synchronized (HistoricoPartida.class) {
+            try {
+                return Files.readAllLines(arquivo, StandardCharsets.UTF_8);
+            } catch (NoSuchFileException error) {
+                return List.of();
+            }
         }
     }
 
     private void gravarLinha(String linha) throws IOException {
-        Files.writeString(
-                arquivo,
-                linha + System.lineSeparator(),
-                StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE,
-                StandardOpenOption.APPEND
-        );
+        synchronized (HistoricoPartida.class) {
+            Files.writeString(
+                    arquivo,
+                    linha + System.lineSeparator(),
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
+        }
     }
 }
