@@ -110,7 +110,7 @@
           <span>Escolha a dificuldade e compartilhe o código.</span>
           <span class="mode-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="mode-card" aria-disabled="true">
+        <a class="mode-card" href="#entrar-sala">
           <span class="mode-symbol" aria-hidden="true">#</span>
           <strong>Entrar com código</strong>
           <span>Use o código que o anfitrião te enviou.</span>
@@ -144,6 +144,48 @@
         <p class="feedback" id="mensagem-criar-sala" role="status"></p>
         <button class="button primary" type="submit" disabled>Criar sala <span aria-hidden="true">→</span></button>
       </form>
+    </section>
+
+    <section id="entrar-sala" class="view narrow" aria-labelledby="titulo-entrar-sala">
+      <a class="back" href="#competitivo"><span aria-hidden="true">←</span> Competitivo</a>
+      <h1 id="titulo-entrar-sala">Entrar na sala</h1>
+      <form class="panel form-stack" id="form-entrar-sala">
+        <label class="field">Código da sala
+          <input class="code-field" type="text" name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        </label>
+        <label class="field">Seu nome
+          <input type="text" name="nome" autocomplete="nickname" required>
+        </label>
+        <p class="feedback" id="mensagem-entrar-sala" role="status"></p>
+        <button class="button primary" type="submit" disabled>Entrar <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="sala" class="view narrow" aria-labelledby="titulo-sala">
+      <a class="back" href="#competitivo"><span aria-hidden="true">←</span> Competitivo</a>
+      <h1 id="titulo-sala">Sala de espera</h1>
+      <div class="panel lobby">
+        <div class="lobby-code">
+          <div><span class="meta">Código da sala</span><output id="codigo-sala">—</output></div>
+          <button class="button secondary" id="copiar-codigo" type="button" disabled>Copiar código</button>
+        </div>
+        <p class="lobby-level"><span class="meta">Dificuldade</span> <strong id="dificuldade-sala">—</strong></p>
+        <dl class="player-list">
+          <div class="player-row">
+            <dt><span class="meta">Anfitrião</span><strong id="nome-host">—</strong></dt>
+            <dd><span class="player-status" id="status-host">Aguardando</span></dd>
+          </div>
+          <div class="player-row">
+            <dt><span class="meta">Convidado</span><strong id="nome-convidado">—</strong></dt>
+            <dd><span class="player-status" id="status-convidado">Aguardando</span></dd>
+          </div>
+        </dl>
+        <p class="feedback" id="mensagem-sala" role="status"></p>
+        <div class="actions">
+          <button class="button secondary" id="marcar-pronto" type="button" disabled>Estou pronto</button>
+          <button class="button primary" id="iniciar-competitivo" type="button" disabled>Começar partida <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
     </section>
   </main>
 </body>
