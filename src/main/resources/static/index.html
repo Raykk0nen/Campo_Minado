@@ -187,6 +187,39 @@
         </div>
       </div>
     </section>
+
+    <section id="partida" class="view game-view" aria-labelledby="titulo-partida">
+      <a class="back" href="#modos"><span aria-hidden="true">←</span> Modos</a>
+      <div class="game-heading">
+        <div><p class="meta" id="modo-partida"></p><h1 id="titulo-partida">Tabuleiro</h1></div>
+        <p class="game-level" id="dificuldade-partida"></p>
+      </div>
+      <div class="panel game-panel">
+        <div class="game-toolbar" role="group" aria-label="Ação da próxima jogada">
+          <button class="button secondary" type="button" data-acao="CAVAR" aria-pressed="true" disabled>Cavar</button>
+          <button class="button secondary" type="button" data-acao="MARCAR" aria-pressed="false" disabled><span aria-hidden="true">⚑</span> Marcar</button>
+          <button class="button secondary" type="button" data-acao="DESMARCAR" aria-pressed="false" disabled>Desmarcar</button>
+        </div>
+        <p class="feedback" id="mensagem-partida" role="status"></p>
+        <p class="board-placeholder" id="aviso-tabuleiro">O tabuleiro fica disponível quando a partida começa.</p>
+        <div class="board-scroll" id="area-tabuleiro" tabindex="0" role="region" aria-label="Tabuleiro da partida">
+          <div class="game-board" id="tabuleiro" style="--colunas: 9">
+            <div class="placeholder-tiles" aria-hidden="true">
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            </div>
+          </div>
+        </div>
+        <template id="modelo-casa"><button class="tile board-cell" type="button"></button></template>
+      </div>
+    </section>
   </main>
 </body>
 </html>
