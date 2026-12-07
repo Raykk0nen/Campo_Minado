@@ -616,5 +616,39 @@ async function atualizarTela() {
     }
 }
 
+const iniciarAbertura = porId("iniciar-abertura");
+const transicaoAbertura = porId("transicao-abertura");
+
+iniciarAbertura.addEventListener("click", async (evento) => {
+    if (evento.button !== 0 || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches || !transicaoAbertura.animate) return;
+    evento.preventDefault();
+    if (!transicaoAbertura.hidden) return;
+
+    const telaDeOrigem = location.hash;
+    const caixa = iniciarAbertura.getBoundingClientRect();
+    const x = Math.round(caixa.left + caixa.width / 2);
+    const y = Math.round(caixa.top + caixa.height / 2);
+    const raio = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 8;
+    const centro = " at " + x + "px " + y + "px)";
+    transicaoAbertura.hidden = false;
+
+    try {
+        await transicaoAbertura.animate([
+            {clipPath: "circle(0px" + centro},
+            {clipPath: "circle(" + raio + "px" + centro}
+        ], {duration: 420, easing: "steps(16, end)", fill: "forwards"}).finished;
+
+        if (location.hash !== telaDeOrigem) return;
+        location.hash = iniciarAbertura.hash;
+        porId("titulo-modos").focus({preventScroll: true});
+        await transicaoAbertura.animate([{opacity: 1}, {opacity: 0}],
+            {duration: 260, easing: "steps(8, end)", fill: "forwards"}).finished;
+    } finally {
+        transicaoAbertura.hidden = true;
+        for (const animacao of transicaoAbertura.getAnimations()) animacao.cancel();
+    }
+});
+
 window.addEventListener("hashchange", atualizarTela);
 atualizarTela();

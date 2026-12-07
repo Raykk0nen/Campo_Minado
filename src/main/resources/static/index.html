@@ -41,13 +41,13 @@
           <img class="hero-emblema" src="arte/soldado.png" alt="Campo Minado" width="1419" height="1108" fetchpriority="high">
           <img class="emblema-soldado" src="arte/soldado.png" alt="" width="1419" height="1108">
         </h1>
-        <a class="button primary" href="#modos">Iniciar</a>
+        <a class="button primary" id="iniciar-abertura" href="#modos">Iniciar</a>
       </div>
     </section>
 
     <section id="modos" class="view narrow" aria-labelledby="titulo-modos">
       <a class="back" href="#inicio"><span aria-hidden="true">←</span> Início</a>
-      <h1 id="titulo-modos">Escolha o modo</h1>
+      <h1 id="titulo-modos" tabindex="-1">Escolha o modo</h1>
       <div class="mode-grid">
         <a class="mode-card" href="#dificuldade-solo">
           <span class="retrato retrato-solo" aria-hidden="true"></span>
@@ -243,6 +243,7 @@
       </div>
     </section>
   </main>
+  <div class="transicao-abertura" id="transicao-abertura" aria-hidden="true" hidden></div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

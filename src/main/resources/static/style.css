@@ -747,6 +747,13 @@ body:has(#partida:target) .grama { opacity: .48; }
   .hero .emblema-soldado, .retrato::before { animation: none; }
 }
 
+.transicao-abertura {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  background: #050810;
+}
+
 @media (forced-colors: active) {
   .primary, .level:has(input:checked), .tile.is-focus { border: 2px solid Highlight; }
   .tile.is-open { border-style: dotted; }
